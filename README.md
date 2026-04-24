@@ -1,4 +1,4 @@
-# 🎓 ResumeIQ — Smart ATS Resume Analyzer
+# 🎓 Smart ATS Resume Analyzer
 
 <div align="center">
 
