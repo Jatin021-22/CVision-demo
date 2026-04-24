@@ -1,4 +1,4 @@
-# 🎓 Smart ATS Resume Analyzer
+# 🎓 CVision v0.1.0 (Demo)
 
 <div align="center">
 

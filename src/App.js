@@ -566,8 +566,8 @@ export default function App() {
       {/* Navbar */}
       <nav className="navbar glass">
         <div className="nav-brand" onClick={reset} style={{ cursor: "pointer" }}>
-          <div className="nav-logo-mark"><span>R</span></div>
-          <span className="nav-wordmark">Resume<strong>Analyzer & Enhancer</strong></span>
+          <div className="nav-logo-mark"><span>C</span></div>
+          <span className="nav-wordmark"><strong>CVision </strong>v0.1.0</span>
         </div>
         <div className="nav-center">
           {page === "result" && result && (
@@ -611,7 +611,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span className="footer-brand">Resume Analyzer & Enhancer</span>
+          <span className="footer-brand">CVision v0.1.0 (Demo)</span>
           <span className="footer-sep">·</span>
           <span>All analysis runs locally · No data uploaded · No accounts needed</span>
         </div>
