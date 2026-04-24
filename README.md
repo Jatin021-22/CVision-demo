@@ -1,223 +1,207 @@
 # 🎓 ResumeIQ — Smart ATS Resume Analyzer
 
-> A professional React application that analyzes resumes for ATS compatibility, provides keyword breakdowns, section audits, improvement suggestions, and downloadable HTML reports — all without a backend or database.
+<div align="center">
+
+🚀 **Frontend-based ATS Resume Analyzer built with React — fast, intelligent, and fully browser-powered**
+
+<br/>
+
+<p><b>No backend. No database. Just pure client-side intelligence.</b></p>
+
+<br/>
+
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-Logic-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![PDF.js](https://img.shields.io/badge/PDF.js-Parsing-red?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)
+
+<br/>
+
+[Overview](#-overview) · [Features](#-features) · [Tech Stack](#-tech-stack) · [Setup](#-setup) · [Project Structure](#-project-structure) · [Customization](#-customization) · [Deployment](#-deployment)
+
+</div>
 
 ---
 
-## 📸 What You'll Build
+# 🧠 Overview
 
-- **ATS Score (0–100)** with animated ring visualization  
-- **Keyword analysis** across 6 categories (150+ keywords)  
-- **Section checklist** — detects missing resume sections  
-- **Prioritized suggestions** — High/Medium/Low impact improvements  
-- **Downloadable HTML report** — shareable, styled report  
-- **Local history** — last 5 analyses saved via localStorage  
-- **PDF + TXT support** — powered by PDF.js  
+**ResumeIQ** is a modern React-based ATS Resume Analyzer that evaluates resumes directly in the browser.
+
+It helps users:
+- 📊 Calculate ATS score (0–100)
+- 🔍 Analyze keywords across multiple categories
+- 🧱 Detect missing resume sections
+- 💡 Get improvement suggestions
+- 📄 Generate downloadable HTML reports
+
+> Built as a lightweight alternative to backend-heavy AI systems, focusing on speed and usability.
 
 ---
 
-## 🛠️ Tech Stack
+# ✨ Features
+
+## 🔍 Core Features
+
+| Feature | Description |
+|--------|------------|
+| 📊 ATS Score | Dynamic score with animated visualization |
+| 🔑 Keyword Analysis | 150+ keywords across 6 categories |
+| 🧱 Section Detection | Finds missing sections |
+| 💡 Suggestions Engine | High / Medium / Low priority improvements |
+| 📄 Report Export | Download styled HTML report |
+| 🕘 Local History | Stores last 5 analyses using localStorage |
+| 📂 File Support | PDF & TXT parsing using PDF.js |
+
+---
+
+## ⚡ Performance Highlights
+
+- ⚡ Instant analysis (~1–2 seconds)
+- 🧠 Rule-based intelligent scoring
+- 🔒 100% client-side processing
+- 🚫 No data leaves the browser
+
+---
+
+# 🛠️ Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
+|------|-----------|
 | UI Framework | React 18 |
-| Styling | Custom CSS (CSS Variables + Google Fonts) |
-| PDF Parsing | PDF.js (CDN) |
-| Report Export | HTML Blob download |
-| History | localStorage |
+| Styling | Custom CSS |
+| Parsing | PDF.js |
+| Storage | localStorage |
 | Build Tool | Create React App |
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
 ```
 resume-analyzer/
 ├── public/
-│   └── index.html          # HTML shell + PDF.js CDN
+│   └── index.html
 ├── src/
-│   ├── App.js              # Main app + all UI components
-│   ├── App.css             # Full design system + styles
-│   ├── index.js            # React entry point
+│   ├── App.js
+│   ├── App.css
+│   ├── index.js
 │   └── utils/
-│       ├── analyzer.js     # ATS scoring engine (150+ keywords)
-│       ├── fileReader.js   # PDF/TXT text extraction
-│       └── reportGenerator.js  # HTML report builder
+│       ├── analyzer.js
+│       ├── fileReader.js
+│       └── reportGenerator.js
 └── package.json
 ```
 
 ---
 
-## ⚡ Step-by-Step Setup
+# ⚙️ Setup
 
-### Step 1 — Prerequisites
-
-Make sure you have these installed on your system:
-
-**Node.js (v16 or higher)**
-```bash
-node --version   # Should show v16.x.x or higher
-npm --version    # Should show 8.x.x or higher
-```
-
-If not installed → Download from: https://nodejs.org/en/download
-
----
-
-### Step 2 — Extract the Project
-
-If you received a ZIP file:
-1. Right-click the ZIP → **Extract All** (Windows) or double-click (Mac)
-2. Choose a destination folder (e.g., `Desktop/resume-analyzer`)
-3. Open your terminal / command prompt
-
----
-
-### Step 3 — Navigate to the Project Folder
+## 1. Clone Repository
 
 ```bash
-# Windows (Command Prompt or PowerShell)
-cd Desktop\resume-analyzer
-
-# Mac / Linux (Terminal)
-cd ~/Desktop/resume-analyzer
-```
-
-Verify you're in the right place:
-```bash
-ls       # Mac/Linux: should show src, public, package.json
-dir      # Windows: same
+git clone https://github.com/jatin021-22/resume-analyzer-demo-react.git
+cd resume-analyzer-demo-react
 ```
 
 ---
 
-### Step 4 — Install Dependencies
+## 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-⏳ This downloads React and all required packages. Takes 1–3 minutes depending on internet speed.
-
-You'll see output like:
-```
-added 1487 packages in 2m
-```
-
-> **If you get an error:** Try `npm install --legacy-peer-deps`
-
 ---
 
-### Step 5 — Start the Development Server
+## 3. Run Project
 
 ```bash
 npm start
 ```
 
-The app will automatically open at: **http://localhost:3000**
+👉 App runs on: http://localhost:3000
 
-You'll see in the terminal:
+---
+
+# 🚀 How It Works
+
+1. Upload resume (PDF/TXT)
+2. System extracts text
+3. Keywords + sections analyzed
+4. ATS score generated
+5. Suggestions provided
+6. Optional HTML report download
+
+---
+
+# 🎯 Customization
+
+## Add Keywords
+
+Edit:
 ```
-Compiled successfully!
+src/utils/analyzer.js
+```
 
-You can now view resume-analyzer in the browser.
-  Local:            http://localhost:3000
+Add:
+```js
+"your-skill", "new-keyword"
 ```
 
 ---
 
-### Step 6 — Use the App
-
-1. **Drag & drop** or **browse** to upload your resume (PDF or TXT)
-2. Wait ~1 second for analysis
-3. View your **ATS Score**, **Keywords**, **Sections**, and **Suggestions**
-4. Click **Download Report** to save an HTML report
-5. Upload different resumes — history is saved automatically
-
----
-
-## 🏗️ Build for Production
-
-To create an optimized production build:
-
-```bash
-npm run build
-```
-
-This creates a `build/` folder. You can:
-- Deploy it to **Netlify**: drag the `build/` folder to netlify.com/drop
-- Deploy to **Vercel**: `npx vercel --prod`
-- Host on **GitHub Pages** with `gh-pages` package
-
----
-
-## 🔧 Customization Guide
-
-### Add Your Own Keywords
-
-Open `src/utils/analyzer.js` and find `KEYWORD_CATEGORIES`:
+## Change Scoring
 
 ```js
-technical: {
-  keywords: [
-    // Add your own keywords here ↓
-    "your-keyword", "another-skill",
-    ...existing keywords
-  ]
-}
+technical: { weight: 25 }
 ```
 
-### Change the Scoring Weights
+---
 
-Each category has a `weight` property (they add up to ~100):
+## Change Theme
 
-```js
-technical:  { weight: 25 }   // Technical skills worth 25 pts
-softSkills: { weight: 15 }   // Soft skills worth 15 pts
-// etc.
+Edit:
 ```
-
-### Change Colors / Fonts
-
-Open `src/App.css` and edit the `:root` variables:
+src/App.css
+```
 
 ```css
 :root {
-  --accent: #7c6af7;     /* Purple accent — change to your brand color */
-  --ink:    #1c1a2e;     /* Main text color */
-  --surface: #f9f7f4;    /* Background color */
+  --accent: #7c6af7;
 }
 ```
 
 ---
 
-## 🐛 Common Issues
-
-| Problem | Solution |
-|---------|----------|
-| `node: command not found` | Install Node.js from nodejs.org |
-| `npm install` fails | Try `npm install --legacy-peer-deps` |
-| Port 3000 already in use | Run `npm start` and accept the prompt to use port 3001 |
-| PDF shows "could not be extracted" | Upload a `.txt` copy of your resume instead |
-| Blank page after build | Make sure `"homepage": "."` is in package.json |
+# 🚀 Deployment
 
 ---
 
-## 🔒 Privacy Notice
+# 🔒 Privacy
 
-> **All processing is 100% local.** Your resume content never leaves your browser.  
-> No servers, no databases, no accounts required.  
-> History is saved only to your browser's localStorage and can be cleared anytime.
-
----
-
-## 📄 License
-
-MIT License — Free for personal and educational use.
+- ✅ 100% client-side processing  
+- ❌ No backend  
+- ❌ No database  
+- 🔐 No external data storage  
 
 ---
 
-## 🙌 Credits
+---
 
-Built with React · PDF.js · Google Fonts (Fraunces + DM Sans)  
-ATS scoring methodology based on industry resume best practices.
+# 📄 License
+
+MIT License
+
+---
+
+# 💡 Author
+
+**Jatin Prajapati**
+
+---
+
+<div align="center">
+
+⭐ Star this repo if you like it!
+
+</div>
