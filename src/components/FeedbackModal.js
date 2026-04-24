@@ -46,7 +46,7 @@ function SuccessScreen({ onClose }) {
       <h3 className="success-title">Thank you! 🎉</h3>
       <p className="success-msg">
         Your feedback has been sent successfully. It goes directly to the developer's inbox
-        and helps improve ResumeIQ for everyone.
+        and helps improve this plateform for everyone.
       </p>
       <button className="fb-submit-btn" onClick={onClose}>
         Close
@@ -182,7 +182,7 @@ export default function FeedbackModal({ onClose }) {
 
               {/* Rating */}
               <div className="fb-field">
-                <label className="fb-label">How would you rate ResumeIQ? *</label>
+                <label className="fb-label">How would you rate this plateform? *</label>
                 <StarRating value={rating} onChange={(v) => { setRating(v); setErrors(e => ({ ...e, rating: undefined })); }} />
                 {errors.rating && <span className="fb-error">{errors.rating}</span>}
               </div>

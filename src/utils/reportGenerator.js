@@ -106,7 +106,7 @@ export async function downloadReport(analysisResult, fileName) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `ResumeIQ_Report_${Date.now()}.html`;
+  a.download = `Resume_analysis_Report_${Date.now()}.html`;
   a.click();
   URL.revokeObjectURL(url);
 }
