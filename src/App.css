@@ -1,10 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
 
-/* ═══════════════════════════════════════════════════════════════
-   DESIGN TOKENS — Light & Dark
-═══════════════════════════════════════════════════════════════ */
 :root {
-  /* Light mode */
+
   --bg:           #f6f4f0;
   --bg-2:         #ffffff;
   --bg-3:         #f0ede7;
@@ -51,9 +48,6 @@
   --ring-track:   rgba(180,170,255,0.10);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESET + BASE
-═══════════════════════════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -65,9 +59,6 @@ body {
   transition: background var(--transition), color var(--transition);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   GLASSMORPHISM UTILITIES
-═══════════════════════════════════════════════════════════════ */
 .glass {
   background: var(--glass-bg);
   backdrop-filter: blur(20px) saturate(1.4);
@@ -83,9 +74,6 @@ body {
   box-shadow: 0 2px 12px rgba(80,70,150,0.07);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   BACKGROUND
-═══════════════════════════════════════════════════════════════ */
 .app { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 
 .bg-blob {
@@ -105,10 +93,6 @@ body {
   position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
   background-image: var(--noise);
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   NAVBAR
-═══════════════════════════════════════════════════════════════ */
 .navbar {
   position: sticky; top: 0; z-index: 200;
   display: flex; align-items: center; gap: 16px;

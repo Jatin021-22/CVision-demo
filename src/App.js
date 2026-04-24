@@ -5,7 +5,6 @@ import { downloadReport } from "./utils/reportGenerator";
 import FeedbackModal from "./components/FeedbackModal";
 import "./App.css";
 
-// ─── Dark Mode Hook ───────────────────────────────────────────────────────────
 function useDarkMode() {
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem("riq_theme") === "dark"; } catch { return false; }
@@ -17,7 +16,6 @@ function useDarkMode() {
   return [dark, setDark];
 }
 
-// ─── Score Ring ───────────────────────────────────────────────────────────────
 function ScoreRing({ score, grade, gradeColor }) {
   const r = 58;
   const circ = 2 * Math.PI * r;
@@ -62,7 +60,6 @@ function ScoreRing({ score, grade, gradeColor }) {
   );
 }
 
-// ─── Animated Loading Screen ──────────────────────────────────────────────────
 const LOAD_STEPS = [
   { label: "Reading document structure…",  pct: 15 },
   { label: "Extracting text content…",     pct: 30 },
@@ -118,7 +115,6 @@ function LoadingScreen() {
   );
 }
 
-// ─── Category Bar ─────────────────────────────────────────────────────────────
 function CategoryBar({ data, delay = 0 }) {
   const [width, setWidth] = useState(0);
   const pct = Math.min(Math.round((data.score / data.maxScore) * 100), 100);
@@ -147,7 +143,6 @@ function CategoryBar({ data, delay = 0 }) {
   );
 }
 
-// ─── Suggestion Card ──────────────────────────────────────────────────────────
 const SUGGEST_META = {
   error:   { dot: "#ef4444", badge: "#fee2e2", badgeText: "#b91c1c", accent: "#ef4444" },
   warning: { dot: "#f59e0b", badge: "#fef3c7", badgeText: "#92400e", accent: "#f59e0b" },
@@ -172,7 +167,6 @@ function SuggestionCard({ s, idx }) {
   );
 }
 
-// ─── Upload Zone ──────────────────────────────────────────────────────────────
 function UploadZone({ onFile }) {
   const [drag, setDrag] = useState(false);
   const inputRef = useRef();
@@ -207,7 +201,6 @@ function UploadZone({ onFile }) {
   );
 }
 
-// ─── History Panel ────────────────────────────────────────────────────────────
 function HistoryPanel({ history, onSelect, onClear }) {
   if (!history.length) return null;
   return (
@@ -232,7 +225,6 @@ function HistoryPanel({ history, onSelect, onClear }) {
   );
 }
 
-// ─── Dark Mode Toggle ─────────────────────────────────────────────────────────
 function DarkToggle({ dark, setDark }) {
   return (
     <button className={`dark-toggle ${dark ? "on" : ""}`} onClick={() => setDark(d => !d)} aria-label="Toggle dark mode">
@@ -245,7 +237,6 @@ function DarkToggle({ dark, setDark }) {
   );
 }
 
-// ─── Stat Pill ────────────────────────────────────────────────────────────────
 function StatPill({ icon, label, value }) {
   return (
     <div className="stat-pill glass-sm">
@@ -255,7 +246,6 @@ function StatPill({ icon, label, value }) {
   );
 }
 
-// ─── Landing Page ─────────────────────────────────────────────────────────────
 function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
   const uploadRef = useRef();
 
@@ -280,8 +270,7 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
   ];
 
   return (
-    <div className="landing">
-      {/* ─── HERO ─── */}
+    <div className="landing"> 
       <section className="hero-section">
         <div className="hero-glow-1"/><div className="hero-glow-2"/>
         <div className="hero-content">
@@ -316,7 +305,6 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
           </div>
         </div>
 
-        {/* Preview card */}
         <div className="hero-preview glass">
           <div className="preview-bar">
             <span className="pd r"/><span className="pd y"/><span className="pd g"/>
@@ -355,7 +343,6 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
         </div>
       </section>
 
-      {/* ─── FEATURES ─── */}
       <section className="features-section">
         <div className="section-eyebrow">What We Analyze</div>
         <h2 className="section-title">Everything your resume needs to win</h2>
@@ -370,7 +357,6 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
         </div>
       </section>
 
-      {/* ─── HOW IT WORKS ─── */}
       <section className="how-section">
         <div className="section-eyebrow">Process</div>
         <h2 className="section-title">Three steps to a better resume</h2>
@@ -391,7 +377,6 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
         </div>
       </section>
 
-      {/* ─── UPLOAD ─── */}
       <section className="upload-section" ref={uploadRef}>
         <div className="section-eyebrow">Get Started — It's Free</div>
         <h2 className="section-title">Upload your resume now</h2>
@@ -399,7 +384,6 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
         <UploadZone onFile={onStart}/>
       </section>
 
-      {/* ─── HISTORY ─── */}
       {history.length > 0 && (
         <section className="history-section">
           <HistoryPanel history={history} onSelect={onSelectHistory} onClear={onClearHistory}/>
@@ -409,7 +393,6 @@ function LandingPage({ onStart, history, onSelectHistory, onClearHistory }) {
   );
 }
 
-// ─── Dashboard ────────────────────────────────────────────────────────────────
 function Dashboard({ result, file, onReset, onDownload, downloading }) {
   const [activeTab, setActiveTab] = useState("overview");
 
@@ -422,7 +405,6 @@ function Dashboard({ result, file, onReset, onDownload, downloading }) {
 
   return (
     <div className="dashboard">
-      {/* Score Hero */}
       <div className="dashboard-hero glass">
         <div className="dh-left">
           <ScoreRing score={result.atsScore} grade={result.grade} gradeColor={result.gradeColor}/>
@@ -458,7 +440,6 @@ function Dashboard({ result, file, onReset, onDownload, downloading }) {
         </div>
       </div>
 
-      {/* Tabs */}
       <div className="tabs glass-sm">
         {tabs.map(t => (
           <button key={t.id} className={`tab-btn ${activeTab === t.id ? "active" : ""}`} onClick={() => setActiveTab(t.id)}>
@@ -467,7 +448,6 @@ function Dashboard({ result, file, onReset, onDownload, downloading }) {
         ))}
       </div>
 
-      {/* Panel */}
       <div className="tab-content glass">
         {activeTab === "overview" && (
           <div className="panel-anim panel-overview">
