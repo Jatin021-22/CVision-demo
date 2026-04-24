@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# production build
+build/
+dist/
+
+# environment variables (VERY IMPORTANT)
+.env
+.env.local
+.env.development
+.env.production
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# editor files
+.vscode/
+.idea/
+
+# optional
+coverage/
